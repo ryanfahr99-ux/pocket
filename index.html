@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="הכספים שלי" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>הכספים שלי</title>
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="icon-167.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="icon-152.png" />
+    <link rel="icon" type="image/png" href="icon-512.png" />
+    <link rel="stylesheet" href="boot.css" />
+    <script src="boot.js" defer></script>
+  </head>
+  <body>
+    <main class="box">
+      <img class="mark" src="icon-180.png" alt="" width="72" height="72" />
+      <h1>הכספים שלי</h1>
+      <p id="wait">רגע אחד…</p>
+
+      <section id="old" hidden>
+        <p>הטלפון צריך עדכון תוכנה כדי לפתוח את העותק.</p>
+        <p class="soft">מעדכנים בהגדרות, כללי, עדכון תוכנה, ואז פותחים את הדף שוב.</p>
+      </section>
+
+      <section id="steps" hidden>
+        <p>כדי לפתוח את העותק בטלפון, מוסיפים אותו למסך הבית:</p>
+        <ol>
+          <li>לוחצים על כפתור השיתוף בספארי.</li>
+          <li>בוחרים "הוספה למסך הבית" ולוחצים "הוספה".</li>
+          <li>פותחים את האפליקציה מהסמל החדש במסך הבית.</li>
+        </ol>
+      </section>
+
+      <form id="code-form" hidden novalidate>
+        <p id="said" class="said" role="status" aria-live="polite"></p>
+        <label for="code">קוד החיבור</label>
+        <!-- type="text", not "password" (iCloud Keychain would offer to keep it) nor autocomplete="one-time-code" (it would
+             offer messages' codes); no name, autocomplete, autocorrect and spellcheck off: nothing learns or keeps the code.
+             Capitals by default only because the code is shown in capitals; lower case is read the same. -->
+        <input id="code" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" dir="ltr" maxlength="39" aria-describedby="code-hint" />
+        <p class="soft" id="code-hint">הקוד מופיע במחשב, בחלון "העותק בטלפון", תחת "הצגת קוד החיבור".</p>
+        <button type="submit">חיבור</button>
+      </form>
+
+      <section id="progress" hidden>
+        <p id="progress-text" role="status" aria-live="polite">מוריד את העותק…</p>
+        <progress id="progress-bar" max="100" value="0"></progress>
+      </section>
+    </main>
+  </body>
+</html>

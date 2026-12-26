@@ -1,0 +1,27 @@
+/* The phone's copy: the loader page (index.html). Dark like the app, the gold mark, plain Hebrew. */
+html { color-scheme: dark; background: #0b0b0d; color: #ecebe6; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center;
+  font: 17px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.box { width: min(420px, calc(100vw - 40px)); padding: 32px 0; }
+.mark { display: block; width: 72px; height: 72px; border-radius: 16px; margin-bottom: 16px; }
+h1 { font-size: 26px; margin: 0 0 12px; }
+p, li { margin: 0 0 10px; }
+ol { padding-inline-start: 22px; margin: 0 0 14px; }
+.soft { color: #a8a6a0; font-size: 15px; }
+.said { color: #e6c27a; min-height: 0; }
+.said:empty { display: none; }
+label { display: block; font-weight: 600; margin: 8px 0 6px; }
+input {
+  box-sizing: border-box; width: 100%; height: 48px; padding: 0 12px; font: 600 18px/1 ui-monospace, Menlo, monospace;
+  letter-spacing: 1px; color: inherit; background: #17171a; border: 1px solid #3a3a40; border-radius: 12px;
+}
+input:focus { outline: 2px solid #e6c27a; outline-offset: 2px; }
+button {
+  margin-top: 8px; width: 100%; height: 48px; font: 600 17px/1 inherit; font-family: inherit; color: #0b0b0d;
+  background: #e6c27a; border: 0; border-radius: 12px;
+}
+progress { width: 100%; height: 8px; accent-color: #e6c27a; }
+[hidden] { display: none !important; }
